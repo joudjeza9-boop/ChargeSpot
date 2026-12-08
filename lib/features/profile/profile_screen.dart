@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
+import '../vehicles/vehicles_screen.dart';
 
 // ======================= Profile & Settings (13) =======================
 
@@ -62,7 +63,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _item(
           Icons.directions_car_outlined,
           'My Vehicles',
-          onTap: widget.onMyVehicles ?? () => _soon('My Vehicles'),
+          onTap: widget.onMyVehicles ?? () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const VehiclesScreen())),
         ),
         _item(Icons.credit_card_outlined, 'Payment Methods'),
         _item(Icons.location_on_outlined, 'Saved Stations'),
