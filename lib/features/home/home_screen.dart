@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
+import '../profile/profile_screen.dart';
 
 // ======================= Models =======================
 
@@ -181,6 +182,8 @@ class _HomeScreenState extends State<HomeScreen> {
               constraints: const BoxConstraints(maxWidth: 420),
               child: _tab == 0
                   ? _buildHome()
+                  : _tab == 3
+                  ? const ProfileScreen()
                   : Center(child: Text('${_tabTitles[_tab]} - coming soon')),
             ),
           ),
