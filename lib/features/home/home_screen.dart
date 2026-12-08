@@ -253,16 +253,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 16),
 
         // مكان صورة السيارة (استبدلها بصورة من الـ assets)
-        const SizedBox(
-          height: 90,
-          child: Center(
-            child: Icon(
-              Icons.directions_car_filled_rounded,
-              size: 80,
-              color: Color(0x4022D3EE),
-            ),
-          ),
-        ),
+        Image.asset('assets/images/home_car.png', width: double.infinity),
       ],
     );
   }
