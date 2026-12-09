@@ -1,7 +1,6 @@
 
+import '../Map_Search/map_search_screen.dart';
 import 'package:flutter/material.dart';
-
-
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../profile/profile_screen.dart';
 
@@ -180,18 +179,22 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
-              child: _tab == 0
+              child:_tab == 0
                   ? _buildHome()
+                  : _tab == 1
+                  ? const MapSearchScreen()
                   : _tab == 3
                   ? const ProfileScreen()
-                  : Center(child: Text('${_tabTitles[_tab]} - coming soon')),
+                  : Center(
+                child: Text('${_tabTitles[_tab]} - coming soon'),
+              ),
             ),
           ),
         ),
       ),
     );
   }
-
+  
   Widget _buildHome() {
     final stations = _stations;
 
