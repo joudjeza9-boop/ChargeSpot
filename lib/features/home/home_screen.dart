@@ -3,6 +3,7 @@ import '../Map_Search/map_search_screen.dart';
 import 'package:flutter/material.dart';
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../profile/profile_screen.dart';
+import '../stats/my_stats_screen.dart';
 
 // ======================= Models =======================
 
@@ -247,8 +248,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: _ActionCard(
                 icon: Icons.bar_chart_rounded,
                 label: 'My\nUsage',
-                onTap: widget.onMyUsage ?? () => _soon('My Usage'),
-              ),
+onTap: widget.onMyUsage ?? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MyStatsScreen())),              ),
             ),
           ],
         ),
