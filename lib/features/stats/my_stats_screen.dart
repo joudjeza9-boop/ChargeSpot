@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../auth/auth_screen.dart';
+import '../history/charging_history_screen.dart';
 
 // Screen 12 - My Stats
 class MyStatsScreen extends StatefulWidget {
@@ -100,6 +101,25 @@ class _MyStatsScreenState extends State<MyStatsScreen> {
                 leading: const Icon(Icons.eco, color: Colors.green, size: 32),
                 title: Text('${co2.toStringAsFixed(1)} kg'),
                 subtitle: const Text('CO₂ Saved'),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // opens the charging history screen
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: kCyan,
+                  foregroundColor: Colors.black,
+                ),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ChargingHistoryScreen()),
+                ),
+                child: const Text('View History'),
               ),
             ),
           ],
