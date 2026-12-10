@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'features/charging/charging_session_screen.dart';
 import 'features/history/charging_history_screen.dart';
 import 'features/stats/my_stats_screen.dart';
+import 'features/booking/booking_screen.dart';
 
 // only for testing my screens
 void main() {
@@ -36,6 +37,13 @@ class TestMenu extends StatelessWidget {
             onTap: () => Navigator.push(context,
                 MaterialPageRoute(builder: (_) => const MyStatsScreen())),
           ),
+          ListTile(
+            title: const Text('07 Booking'),
+            onTap: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const BookingScreen())),
+          ),
+
+
         ],
       ),
     );
