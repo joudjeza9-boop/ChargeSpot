@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../charging/charging_session_screen.dart';
 class MyBookingsScreen extends StatefulWidget {
 final String connector;
 final DateTime date;
@@ -118,6 +119,15 @@ return Scaffold(
             onPressed: () => Navigator.pop(context),
             child: const Text('Close'),
           ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const ChargingSessionScreen()));
+            },
+            child: const Text('Start Charging'),
+          ),
+
+
         ],
       ),
     );
