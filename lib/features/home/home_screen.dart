@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../profile/profile_screen.dart';
 import '../stats/my_stats_screen.dart';
-
+import '../../core/user_session.dart';
 // ======================= Models =======================
 
 class Station {
@@ -75,7 +75,7 @@ class HomeScreen extends StatefulWidget {
 
   const HomeScreen({
     super.key,
-    this.userName = 'Norah',
+    this.userName = 'Driver',
     this.onFindStations,
     this.onMyBookings,
     this.onMyUsage,
@@ -98,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _searchCtrl.dispose();
     super.dispose();
   }
-
+String get _name => UserSession.current?.firstName ?? widget.userName;
   String get _greeting {
     final h = DateTime.now().hour;
     if (h < 12) return 'Good morning';
@@ -207,7 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Flexible(
               child: Text(
-                '$_greeting, ${widget.userName}',
+                '$_greeting, $_name',
                 overflow: TextOverflow.ellipsis,
                 style:
                     const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
