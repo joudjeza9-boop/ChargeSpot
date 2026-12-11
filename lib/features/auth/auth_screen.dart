@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-
+import '../../core/user_session.dart';
 import '../home/home_screen.dart';
 
 
@@ -14,8 +14,9 @@ const kBorder = Color(0xFF1E4D5A);
 
 class AuthResult {
   final String token;
-  final String role; // driver | admin | operator ...
-  AuthResult(this.token, this.role);
+  final String role;
+  final AppUser user;
+  AuthResult(this.token, this.role, this.user);
 }
 
 class AuthException implements Exception {
@@ -24,12 +25,23 @@ class AuthException implements Exception {
 }
 
 class AuthService {
+  static final Map<String, AppUser> _demoUsers = {};
+
+String _nameFromEmail(String email) {
+  final local = email.split('@').first;
+  final words = local.split(RegExp(r'[._\-]+')).where((w) => w.isNotEmpty);
+  final name = words.map((w) => w[0].toUpperCase() + w.substring(1)).join(' ');
+  return name.isEmpty ? 'Driver' : name;
+}
+
   static final Map<String, String> _storage = {};
 
   Future<AuthResult> signIn(String email, String password) async {
     
     await Future.delayed(const Duration(seconds: 1));
-    return AuthResult('demo-token', 'driver');
+    final key = email.trim().toLowerCase();
+final user = _demoUsers[key] ?? AppUser(name: _nameFromEmail(key), email: key);
+return AuthResult('demo-token', 'driver', user);
   }
 
   Future<AuthResult> signUp({
@@ -40,15 +52,23 @@ class AuthService {
   }) async {
    
     await Future.delayed(const Duration(seconds: 1));
-    return AuthResult('demo-token', 'driver');
+    final user = AppUser(
+  name: name.trim(),
+  email: email.trim().toLowerCase(),
+  phone: phone.trim(),
+);
+_demoUsers[user.email] = user;
+return AuthResult('demo-token', 'driver', user);
+
   }
 
   Future<void> saveSession(AuthResult r) async {
     _storage['token'] = r.token;
     _storage['role'] = r.role;
-  }
+ UserSession.start(r.user); }
 
-  Future<void> signOut() async => _storage.clear();
+  Future<void> signOut() async { _storage.clear();
+  UserSession.clear();}
 }
 
 // ======================= Validators (التحقق من البيانات) =======================

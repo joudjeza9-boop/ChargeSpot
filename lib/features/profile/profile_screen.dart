@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../../core/user_session.dart';
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../vehicles/vehicles_screen.dart';
 
@@ -14,8 +14,8 @@ class ProfileScreen extends StatefulWidget {
 
   const ProfileScreen({
     super.key,
-    this.name = 'Norah Almutairi',
-    this.email = 'norah@imamu.edu.sa',
+  this.name='',
+   this.email='',
     this.onMyVehicles,
   });
 
@@ -52,11 +52,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 12),
         Text(
-          widget.name,
+          UserSession.current?.name ?? widget.name,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 4),
-        Text(widget.email, style: const TextStyle(color: Colors.white70)),
+        Text(UserSession.current?.email ?? widget.email, style: const TextStyle(color: Colors.white70)),
         const SizedBox(height: 20),
 
         // الخيارات
