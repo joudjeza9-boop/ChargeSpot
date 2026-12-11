@@ -1,3 +1,4 @@
+import '../booking/booking_screen.dart';
 import '../station_details/station_details.dart';
 import 'package:flutter/material.dart';
 
@@ -75,6 +76,7 @@ class _MapSearchScreenState extends State<MapSearchScreen> {
     MaterialPageRoute(
       builder: (context) => StationDetailsScreen(
         station: station,
+        onBookTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BookingScreen())),
       ),
     ),
   );

@@ -1,6 +1,8 @@
+import '../Station_details/station_details.dart';
 
 import '../Map_Search/map_search_screen.dart';
 import 'package:flutter/material.dart';
+import '../booking/booking_screen.dart';
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../profile/profile_screen.dart';
 import '../stats/my_stats_screen.dart';
@@ -301,7 +303,7 @@ onTap: widget.onMyUsage ?? () => Navigator.push(context, MaterialPageRoute(build
       if (widget.onStationTap != null) {
         widget.onStationTap!(s);
       } else {
-        _soon(s.name);
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => StationDetailsScreen(station: s, onBookTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const BookingScreen())))));
       }
     }
 
