@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-
 import '../auth/auth_screen.dart';
+import '../role_select/role_select.dart';
 
 class _OnboardPage {
   final IconData icon;
@@ -53,7 +53,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _goToAuth() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(builder: (_) => const AuthScreen()),
+     MaterialPageRoute(builder: (_) => const RoleSelectScreen())
     );
   }
 
