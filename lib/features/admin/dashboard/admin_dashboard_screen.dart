@@ -1,3 +1,4 @@
+import '../stations/stations_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'package:charge_spot/features/admin/admin_colors.dart';
@@ -20,7 +21,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   String get _initials {
     final name = widget.adminName.trim();
     if (name.isEmpty) return 'AD';
-    return name.length == 1 ? name.toUpperCase() : name.substring(0, 2).toUpperCase();
+    return name.length == 1
+        ? name.toUpperCase()
+        : name.substring(0, 2).toUpperCase();
   }
 
   @override
@@ -28,15 +31,31 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     return Scaffold(
       backgroundColor: AdminColors.background,
       body: SafeArea(
-        child: _tab == 0 ? _dashboard() : _comingSoon(),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: SizedBox(
+              width: double.infinity,
+              child: _tab == 0
+              ? _dashboard()
+             : _tab == 1
+             ? const StationsScreen()
+            : _comingSoon(),
+            ),
+          ),
+        ),
       ),
+      // Keep the navigation bar in the normal Scaffold slot.
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: AdminColors.border)),
+          border: Border(
+            top: BorderSide(color: AdminColors.border),
+          ),
         ),
         child: BottomNavigationBar(
           currentIndex: _tab,
-          onTap: (i) => setState(() => _tab = i),
+          onTap: (index) => setState(() => _tab = index),
           type: BottomNavigationBarType.fixed,
           backgroundColor: AdminColors.surface,
           selectedItemColor: AdminColors.accent,
@@ -44,20 +63,38 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           selectedFontSize: 11,
           unselectedFontSize: 11,
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Dashboard'),
-            BottomNavigationBarItem(icon: Icon(Icons.location_on_outlined), label: 'Stations'),
-            BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Analytics'),
-            BottomNavigationBarItem(icon: Icon(Icons.people_outline), label: 'Users'),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home_outlined),
+              label: 'Dashboard',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.location_on_outlined),
+              label: 'Stations',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.bar_chart),
+              label: 'Analytics',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.people_outline),
+              label: 'Users',
+            ),
           ],
         ),
       ),
     );
   }
 
-  // Placeholder for the other tabs until their screens are built.
+  // Placeholder for the other tabs until their screens are connected.
   Widget _comingSoon() {
     return const Center(
-      child: Text('Coming soon', style: TextStyle(color: AdminColors.muted, fontSize: 16)),
+      child: Text(
+        'Coming soon',
+        style: TextStyle(
+          color: AdminColors.muted,
+          fontSize: 16,
+        ),
+      ),
     );
   }
 
@@ -74,11 +111,16 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 children: [
                   const Text(
                     'Admin Dashboard',
-                    style: TextStyle(color: AdminColors.muted, fontSize: 13),
+                    style: TextStyle(
+                      color: AdminColors.muted,
+                      fontSize: 13,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'Welcome back, ${widget.adminName}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: AdminColors.text,
                       fontSize: 22,
@@ -99,7 +141,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ),
               child: Text(
                 _initials,
-                style: const TextStyle(color: AdminColors.accent, fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  color: AdminColors.accent,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],
@@ -115,9 +160,21 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           crossAxisSpacing: 12,
           childAspectRatio: 1.55,
           children: const [
-            _StatCard(icon: Icons.location_on_outlined, value: '24', label: 'Active Stations'),
-            _StatCard(icon: Icons.power_outlined, value: '112', label: 'Total Chargers'),
-            _StatCard(icon: Icons.schedule, value: '86', label: 'Reservations Today'),
+            _StatCard(
+              icon: Icons.location_on_outlined,
+              value: '24',
+              label: 'Active Stations',
+            ),
+            _StatCard(
+              icon: Icons.power_outlined,
+              value: '112',
+              label: 'Total Chargers',
+            ),
+            _StatCard(
+              icon: Icons.schedule,
+              value: '86',
+              label: 'Reservations Today',
+            ),
             _StatCard(
               icon: Icons.bar_chart,
               value: 'SAR 3,420',
@@ -131,7 +188,11 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         // Quick actions
         Row(
           children: [
-            _QuickAction(icon: Icons.add, label: 'Add Station', onTap: () {}),
+            _QuickAction(
+              icon: Icons.add,
+              label: 'Add Station',
+              onTap: () {},
+            ),
             const SizedBox(width: 10),
             _QuickAction(
               icon: Icons.location_on_outlined,
@@ -154,8 +215,12 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
         ),
         const SizedBox(height: 16),
 
-        // Charger status bar
-        const _ChargerStatusCard(available: 71, occupied: 36, outOfService: 5),
+        // Charger status
+        const _ChargerStatusCard(
+          available: 71,
+          occupied: 36,
+          outOfService: 5,
+        ),
         const SizedBox(height: 18),
 
         // Needs attention
@@ -172,7 +237,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ),
             TextButton(
               onPressed: () => setState(() => _tab = 1),
-              child: const Text('View all', style: TextStyle(color: AdminColors.accent)),
+              child: const Text(
+                'View all',
+                style: TextStyle(color: AdminColors.accent),
+              ),
             ),
           ],
         ),
@@ -185,11 +253,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 }
 
-BoxDecoration _cardDecoration() => BoxDecoration(
-      color: AdminColors.surface,
-      borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: AdminColors.border),
-    );
+BoxDecoration _cardDecoration() {
+  return BoxDecoration(
+    color: AdminColors.surface,
+    borderRadius: BorderRadius.circular(14),
+    border: Border.all(color: AdminColors.border),
+  );
+}
 
 class _StatCard extends StatelessWidget {
   const _StatCard({
@@ -226,7 +296,15 @@ class _StatCard extends StatelessWidget {
               ),
             ),
           ),
-          Text(label, style: const TextStyle(color: AdminColors.muted, fontSize: 12)),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: AdminColors.muted,
+              fontSize: 12,
+            ),
+          ),
         ],
       ),
     );
@@ -234,7 +312,11 @@ class _StatCard extends StatelessWidget {
 }
 
 class _QuickAction extends StatelessWidget {
-  const _QuickAction({required this.icon, required this.label, required this.onTap});
+  const _QuickAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
   final IconData icon;
   final String label;
@@ -296,12 +378,18 @@ class _ChargerStatusCard extends StatelessWidget {
         children: [
           TextSpan(
             text: '$count ',
-            style: TextStyle(color: color, fontWeight: FontWeight.w700),
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           TextSpan(text: label),
         ],
       ),
-      style: const TextStyle(color: AdminColors.muted, fontSize: 12),
+      style: const TextStyle(
+        color: AdminColors.muted,
+        fontSize: 12,
+      ),
     );
   }
 
@@ -328,11 +416,20 @@ class _ChargerStatusCard extends StatelessWidget {
               height: 10,
               child: Row(
                 children: [
-                  Expanded(flex: available, child: Container(color: AdminColors.green)),
+                  Expanded(
+                    flex: available,
+                    child: Container(color: AdminColors.green),
+                  ),
                   const SizedBox(width: 2),
-                  Expanded(flex: occupied, child: Container(color: AdminColors.accent)),
+                  Expanded(
+                    flex: occupied,
+                    child: Container(color: AdminColors.accent),
+                  ),
                   const SizedBox(width: 2),
-                  Expanded(flex: outOfService, child: Container(color: AdminColors.red)),
+                  Expanded(
+                    flex: outOfService,
+                    child: Container(color: AdminColors.red),
+                  ),
                 ],
               ),
             ),
@@ -353,7 +450,10 @@ class _ChargerStatusCard extends StatelessWidget {
 }
 
 class _AttentionTile extends StatelessWidget {
-  const _AttentionTile({required this.title, required this.subtitle});
+  const _AttentionTile({
+    required this.title,
+    required this.subtitle,
+  });
 
   final String title;
   final String subtitle;
@@ -361,7 +461,10 @@ class _AttentionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 12,
+      ),
       decoration: _cardDecoration(),
       child: Row(
         children: [
@@ -372,7 +475,11 @@ class _AttentionTile extends StatelessWidget {
               color: AdminColors.surface2,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.warning_amber_rounded, color: AdminColors.orange, size: 22),
+            child: const Icon(
+              Icons.warning_amber_rounded,
+              color: AdminColors.orange,
+              size: 22,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -388,11 +495,20 @@ class _AttentionTile extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(subtitle, style: const TextStyle(color: AdminColors.muted, fontSize: 12)),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: AdminColors.muted,
+                    fontSize: 12,
+                  ),
+                ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right, color: AdminColors.muted),
+          const Icon(
+            Icons.chevron_right,
+            color: AdminColors.muted,
+          ),
         ],
       ),
     );
