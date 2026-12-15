@@ -1,4 +1,6 @@
 import '../stations/stations_screen.dart';
+import '../analytics_screen.dart';
+import '../user_accounts_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'package:charge_spot/features/admin/admin_colors.dart';
@@ -37,11 +39,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             constraints: const BoxConstraints(maxWidth: 900),
             child: SizedBox(
               width: double.infinity,
-              child: _tab == 0
-              ? _dashboard()
-             : _tab == 1
-             ? const StationsScreen()
-            : _comingSoon(),
+                          child: _tab == 0
+                  ? _dashboard()
+                  : _tab == 1
+                      ? const StationsScreen()
+                      : _tab == 2
+                          ? const AnalyticsScreen()
+                          : const UserAccountsScreen(),
             ),
           ),
         ),
