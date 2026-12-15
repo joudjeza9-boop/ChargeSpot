@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:charge_spot/features/admin/admin_colors.dart';
 import 'edit_station_screen.dart';
+import 'station_details_screen.dart';
 
 class Station {
   Station({
@@ -61,8 +62,9 @@ class _StationsScreenState extends State<StationsScreen> {
   Future<void> _openEditor({Station? station}) async {
     final result = await Navigator.of(context).push<dynamic>(
       MaterialPageRoute(
-        builder: (_) => EditStationScreen(station: station),
-      ),
+        builder: (_) => station == null
+            ? const EditStationScreen()
+            : StationDetailsScreen(station: station),      ),
     );
     if (result == null) return;
     if (result is DeleteStationResult) {
