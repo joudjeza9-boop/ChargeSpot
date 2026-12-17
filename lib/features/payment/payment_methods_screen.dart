@@ -261,3 +261,6 @@ class _CardDialogState extends State<_CardDialog> {
     );
   }
 }
+
+// Used by the charging screen to pay with the first saved card.
+List<PaymentCard> get savedCards => _cards;

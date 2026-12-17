@@ -1,6 +1,8 @@
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../auth/auth_screen.dart';
+import '../payment/payment_methods_screen.dart';
 
 // Screen 09 - Charging Session
 class ChargingSessionScreen extends StatefulWidget {
@@ -47,6 +49,11 @@ class _ChargingSessionScreenState extends State<ChargingSessionScreen> {
 
     double cost = energy * price;
 
+    // S20: pay with the first saved card (see Payment Methods)
+    final String payText = savedCards.isEmpty
+        ? 'No saved card. Add one in Profile > Payment Methods.'
+        : 'Paid SAR ${cost.toStringAsFixed(2)} with card ending ${savedCards.first.last4}.';
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -54,7 +61,7 @@ class _ChargingSessionScreenState extends State<ChargingSessionScreen> {
         content: Text(
           'Energy: ${energy.toStringAsFixed(1)} kWh\n'
           'Total: SAR ${cost.toStringAsFixed(2)}\n\n'
-          'Paid with your saved card.',
+          '$payText',
         ),
         actions: [
           TextButton(
