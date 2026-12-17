@@ -28,6 +28,14 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
   int secondsLeft = holdSeconds;
   bool confirmed = false;
   Timer? timer;
+  bool saved = false;
+
+  // Save the booking once in the shared list (shown in My Bookings).
+  void _save() {
+    if (saved) return;
+    saved = true;
+    myBookings.add(BookingItem(widget.connector, widget.date, widget.time));
+  }
 
   bool get expired => secondsLeft <= 0 && !confirmed;
 
@@ -159,6 +167,7 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
                   ? null
                   : () {
                       timer?.cancel();
+                      _save();
                       setState(() => confirmed = true);
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
@@ -178,14 +187,11 @@ class _BookingConfirmationScreenState extends State<BookingConfirmationScreen> {
               onPressed: expired
                   ? null
                   : () {
+                _save();
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => MyBookingsScreen(
-                      connector: widget.connector,
-                      date: widget.date,
-                      time: widget.time,
-                    ),
+                    builder: (context) => const MyBookingsScreen(),
                   ),
                 );
               },

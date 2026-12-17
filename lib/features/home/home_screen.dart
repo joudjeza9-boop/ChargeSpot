@@ -1,8 +1,10 @@
+
 import '../Station_details/station_details.dart';
 
 import '../Map_Search/map_search_screen.dart';
 import 'package:flutter/material.dart';
 import '../booking/booking_screen.dart';
+import '../booking/my_booking_screen.dart';
 import '../auth/auth_screen.dart' show kCyan, kFieldBg, kBorder;
 import '../profile/profile_screen.dart';
 import '../stats/my_stats_screen.dart';
@@ -152,7 +154,16 @@ String get _name => UserSession.current?.firstName ?? widget.userName;
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _tab,
-        onTap: (i) => setState(() => _tab = i),
+        onTap: (i) {
+          if (i == 2) {
+            // Bookings tab opens the My Bookings screen
+            Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const MyBookingsScreen()),
+            );
+          } else {
+            setState(() => _tab = i);
+          }
+        },
         type: BottomNavigationBarType.fixed,
         backgroundColor: const Color(0xFF06222B),
         selectedItemColor: kCyan,
@@ -242,7 +253,10 @@ String get _name => UserSession.current?.firstName ?? widget.userName;
                 icon: Icons.calendar_month_outlined,
                 label: 'My\nBookings',
                 onTap: widget.onMyBookings ??
-                    () => setState(() => _tab = 2),
+                    () => Navigator.of(context).push(
+                          MaterialPageRoute(
+                              builder: (_) => const MyBookingsScreen()),
+                        ),
               ),
             ),
             const SizedBox(width: 12),
