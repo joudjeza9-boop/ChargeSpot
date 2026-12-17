@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../auth/auth_screen.dart'; // kCyan, kFieldBg, kBorder
 
@@ -30,6 +31,18 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
     [80, 70, 45],
     [78, 66, 48],
   ];
+
+  // S23 - reservation and cancellation trends (demo data per period)
+  final reservations = [86, 540, 2310];
+  final cancellations = [9, 61, 248];
+
+  // S26 - usage and revenue report (demo data per period)
+  final energyKwh = [2850, 21300, 91500];
+  final revenueSar = [3420, 25560, 109800];
+
+  String _fmt(int n) => n
+      .toString()
+      .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
 
   @override
   Widget build(BuildContext context) {
@@ -171,8 +184,84 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ],
               ],
             )),
+            const SizedBox(height: 12),
+
+            // S23 - Reservations vs Cancellations
+            _card(Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Reservations vs Cancellations',
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 12),
+                _trendRow('Reservations', reservations[selected],
+                    reservations[selected] / reservations[selected], kCyan),
+                const SizedBox(height: 12),
+                _trendRow('Cancellations', cancellations[selected],
+                    cancellations[selected] / reservations[selected], Colors.redAccent),
+                const SizedBox(height: 12),
+                Text(
+                  'Cancellation rate: ${(cancellations[selected] * 100 / reservations[selected]).toStringAsFixed(1)}%',
+                  style: const TextStyle(color: kMuted),
+                ),
+              ],
+            )),
+            const SizedBox(height: 12),
+
+            // S26 - Usage & Revenue Report
+            _card(Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Usage & Revenue Report',
+                    style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 12),
+                _reportRow('Period', periods[selected]),
+                _reportRow('Reservations', _fmt(reservations[selected])),
+                _reportRow('Energy delivered', '${_fmt(energyKwh[selected])} kWh'),
+                _reportRow('Revenue', 'SAR ${_fmt(revenueSar[selected])}'),
+              ],
+            )),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _trendRow(String label, int value, double fraction, Color color) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: const TextStyle(color: Colors.white)),
+            Text(_fmt(value),
+                style: TextStyle(color: color, fontWeight: FontWeight.bold)),
+          ],
+        ),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(4),
+          child: LinearProgressIndicator(
+            value: fraction,
+            minHeight: 6,
+            backgroundColor: kBorder,
+            color: color,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _reportRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: const TextStyle(color: kMuted)),
+          Text(value,
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        ],
       ),
     );
   }

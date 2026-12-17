@@ -1,3 +1,5 @@
+
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:charge_spot/features/admin/admin_colors.dart';
 import 'stations_screen.dart';
@@ -80,6 +82,22 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
       MaterialPageRoute(builder: (_) => EditStationScreen(station: widget.station)),
     );
     if (result != null && mounted) Navigator.pop(context, result);
+  }
+
+  // S29 - simulated IoT sensor update: changes the status of one random port
+  void _simulateSensor() {
+    if (ports.isEmpty) return;
+    final rnd = Random();
+    final p = ports[rnd.nextInt(ports.length)];
+    final options = statuses.where((st) => st != p.status).toList();
+    final newStatus = options[rnd.nextInt(options.length)];
+    setState(() {
+      p.status = newStatus;
+      _sync();
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Sensor update: Port #${p.number} is now $newStatus')),
+    );
   }
 
   // Register Charger Port dialog
@@ -203,6 +221,26 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> {
                   // Ports list
                   for (final p in ports) _portCard(p),
                 ],
+              ),
+            ),
+
+            // S29 - Simulate sensor update button
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AdminColors.accent,
+                    side: const BorderSide(color: AdminColors.accent),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                  ),
+                  onPressed: _simulateSensor,
+                  icon: const Icon(Icons.sensors),
+                  label: const Text('Simulate sensor update',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                ),
               ),
             ),
 

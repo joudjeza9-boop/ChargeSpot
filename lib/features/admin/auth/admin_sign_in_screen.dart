@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import 'package:charge_spot/features/admin/admin_colors.dart';
@@ -28,8 +29,18 @@ class _AdminSignInScreenState extends State<AdminSignInScreen> {
   void _signIn() {
     if (!_formKey.currentState!.validate()) return;
 
-    // TODO: replace with your real sign-in call (e.g. your backend or Firebase),
-    // and check that the account has the System Administrator role (S30).
+    // S30 - Role-based access: only the System Administrator account can sign in.
+    // (Demo version: one fixed admin account, any non-empty password.)
+    const adminEmail = 'admin@chargify.app';
+    if (_emailController.text.trim().toLowerCase() != adminEmail) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Access denied: this account is not a System Administrator.'),
+        ),
+      );
+      return;
+    }
+
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(
         builder: (_) => AdminDashboardScreen(
