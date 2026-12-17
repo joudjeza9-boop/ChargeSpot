@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import '../charging/charging_session_screen.dart';
 class MyBookingsScreen extends StatefulWidget {
@@ -15,6 +16,7 @@ State<MyBookingsScreen> createState() => _MyBookingsScreenState();
 }
 class _MyBookingsScreenState extends State<MyBookingsScreen> {
 bool upcoming = true;
+bool cancelled = false; // S15 - set to true when the booking is cancelled
 static const background = Color(0xFF06171E);
 static const panel = Color(0xFF102B35);
 static const cyan = Color(0xFF00DDF3);
@@ -47,7 +49,7 @@ return Scaffold(
           ),
         ),
         const SizedBox(height: 30),
-        if (upcoming)
+        if (upcoming ? !cancelled : cancelled)
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
@@ -95,6 +97,17 @@ return Scaffold(
                         widget.connector,
                         style: const TextStyle(color: cyan),
                       ),
+                      if (cancelled)
+                        const Padding(
+                          padding: EdgeInsets.only(top: 6),
+                          child: Text(
+                            'Cancelled',
+                            style: TextStyle(
+                              color: Colors.redAccent,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -112,20 +125,33 @@ return Scaffold(
           'Station: Riyadh Front Station\n'
           'Date: $formattedDate\n'
           'Time: ${widget.time.format(context)}\n'
-          'Connector: ${widget.connector}',
+          'Connector: ${widget.connector}'
+          '${cancelled ? '\nStatus: Cancelled' : ''}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Close'),
           ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const ChargingSessionScreen()));
-            },
-            child: const Text('Start Charging'),
-          ),
+          if (!cancelled)
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                _confirmCancel();
+              },
+              child: const Text(
+                'Cancel Booking',
+                style: TextStyle(color: Colors.redAccent),
+              ),
+            ),
+          if (!cancelled)
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const ChargingSessionScreen()));
+              },
+              child: const Text('Start Charging'),
+            ),
 
 
         ],
@@ -137,11 +163,11 @@ return Scaffold(
             ),
           )
         else
-          const Center(
+           Center(
             child: Padding(
               padding: EdgeInsets.all(30),
               child: Text(
-                'No past bookings yet',
+                upcoming ? 'No upcoming bookings' : 'No past bookings yet',
                 style: TextStyle(color: Colors.white70),
               ),
             ),
@@ -174,6 +200,37 @@ return Scaffold(
     ],
   ),
 );
+}
+// S15 - ask for confirmation, then cancel the booking.
+void _confirmCancel() {
+  showDialog(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('Cancel booking?'),
+      content: const Text(
+        'Your reservation will be cancelled and the charger will be released.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: const Text('Keep Booking'),
+        ),
+        TextButton(
+          onPressed: () {
+            Navigator.pop(dialogContext);
+            setState(() => cancelled = true);
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Booking cancelled')),
+            );
+          },
+          child: const Text(
+            'Cancel Booking',
+            style: TextStyle(color: Colors.redAccent),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 Widget _tab(String title, bool value) {
 final selected = upcoming == value;
