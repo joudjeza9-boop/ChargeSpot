@@ -5,9 +5,9 @@ import '../charging/charging_session_screen.dart';
 // A booking made by the driver (demo data, kept in memory while the app runs).
 class BookingItem {
   BookingItem(this.connector, this.date, this.time);
-  final String connector;
-  final DateTime date;
-  final TimeOfDay time;
+  String connector;
+  DateTime date;
+  TimeOfDay time;
   bool cancelled = false; // S15 - set to true when the booking is cancelled
 }
 
@@ -163,6 +163,14 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext);
+                _modify(b);
+              },
+              child: const Text('Modify Booking'),
+            ),
+          if (!b.cancelled)
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
                 _confirmCancel(b);
               },
               child: const Text(
@@ -184,6 +192,85 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
             ),
         ],
       ),
+    );
+  }
+
+  // S15 - modify the connector, date or time of an existing booking.
+  Future<void> _modify(BookingItem b) async {
+    String connector = b.connector;
+    DateTime date = b.date;
+    TimeOfDay time = b.time;
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: const Text('Modify Booking'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Connector'),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final c in ['CCS2', 'Type 2'])
+                    ChoiceChip(
+                      label: Text(c),
+                      selected: connector == c,
+                      onSelected: (_) => setLocal(() => connector = c),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.calendar_today, size: 18),
+                label: Text('${date.day}/${date.month}/${date.year}'),
+                onPressed: () async {
+                  final d = await showDatePicker(
+                    context: ctx,
+                    initialDate: date,
+                    firstDate: DateTime(2026, 1, 1),
+                    lastDate: DateTime(2030, 12, 31),
+                  );
+                  if (d != null) setLocal(() => date = d);
+                },
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.access_time, size: 18),
+                label: Text(time.format(ctx)),
+                onPressed: () async {
+                  final t = await showTimePicker(
+                    context: ctx,
+                    initialTime: time,
+                  );
+                  if (t != null) setLocal(() => time = t);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: const Text('Cancel'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, true),
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (saved != true || !mounted) return;
+    setState(() {
+      b.connector = connector;
+      b.date = date;
+      b.time = time;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Booking updated')),
     );
   }
 
